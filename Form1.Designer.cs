@@ -1,4 +1,7 @@
-﻿namespace Gestordeprestamo
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace Gestordeprestamo
 {
     partial class Form1
     {
@@ -28,179 +31,218 @@
         /// </summary>
         private void InitializeComponent()
         {
-            radioButton1 = new RadioButton();
-            radioButton2 = new RadioButton();
-            radioButton3 = new RadioButton();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            label1 = new Label();
-            label2 = new Label();
-            button1 = new Button();
-            label3 = new Label();
-            panel1 = new Panel();
-            panel2 = new Panel();
-            label4 = new Label();
-            panel1.SuspendLayout();
-            panel2.SuspendLayout();
+            components = new System.ComponentModel.Container();
+            panelMarca = new Panel();
+            lblMarca = new Label();
+            lblMarcaDescripcion = new Label();
+            lblMarcaPie = new Label();
+            panelLogin = new Panel();
+            lblTitulo = new Label();
+            panelAcento = new Panel();
+            lblSubtitulo = new Label();
+            lblUsuario = new Label();
+            txtUsuario = new TextBox();
+            lblContrasena = new Label();
+            txtContrasena = new TextBox();
+            btnEntrar = new Button();
+            lblPieLogin = new Label();
+            panelMarca.SuspendLayout();
+            panelLogin.SuspendLayout();
             SuspendLayout();
             // 
-            // radioButton1
+            // panelMarca
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(252, 204);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(151, 29);
-            radioButton1.TabIndex = 0;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "Administrador";
-            radioButton1.UseVisualStyleBackColor = true;
+            panelMarca.BackColor = Color.FromArgb(44, 62, 80);
+            panelMarca.Controls.Add(lblMarca);
+            panelMarca.Controls.Add(lblMarcaDescripcion);
+            panelMarca.Controls.Add(lblMarcaPie);
+            panelMarca.Dock = DockStyle.Left;
+            panelMarca.Location = new Point(0, 0);
+            panelMarca.Name = "panelMarca";
+            panelMarca.Size = new Size(320, 520);
+            panelMarca.TabIndex = 0;
             // 
-            // radioButton2
+            // lblMarca
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(252, 239);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(141, 29);
-            radioButton2.TabIndex = 1;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "Laboratorista";
-            radioButton2.UseVisualStyleBackColor = true;
+            lblMarca.AutoSize = true;
+            lblMarca.Font = new Font("Segoe UI", 40F, FontStyle.Bold);
+            lblMarca.ForeColor = Color.White;
+            lblMarca.Location = new Point(38, 148);
+            lblMarca.Name = "lblMarca";
+            lblMarca.Size = new Size(166, 89);
+            lblMarca.TabIndex = 0;
+            lblMarca.Text = "SCIP";
             // 
-            // radioButton3
+            // lblMarcaDescripcion
             // 
-            radioButton3.AutoSize = true;
-            radioButton3.Location = new Point(252, 274);
-            radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(100, 29);
-            radioButton3.TabIndex = 2;
-            radioButton3.TabStop = true;
-            radioButton3.Text = "Alumno";
-            radioButton3.UseVisualStyleBackColor = true;
+            lblMarcaDescripcion.Font = new Font("Segoe UI", 11F);
+            lblMarcaDescripcion.ForeColor = Color.FromArgb(214, 219, 223);
+            lblMarcaDescripcion.Location = new Point(42, 240);
+            lblMarcaDescripcion.Name = "lblMarcaDescripcion";
+            lblMarcaDescripcion.Size = new Size(240, 70);
+            lblMarcaDescripcion.TabIndex = 1;
+            lblMarcaDescripcion.Text = "Sistema de Control de Inventarios y Préstamos";
             // 
-            // textBox1
+            // lblMarcaPie
             // 
-            textBox1.Location = new Point(252, 378);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(430, 31);
-            textBox1.TabIndex = 3;
+            lblMarcaPie.AutoSize = true;
+            lblMarcaPie.Font = new Font("Segoe UI", 8.5F);
+            lblMarcaPie.ForeColor = Color.FromArgb(174, 182, 191);
+            lblMarcaPie.Location = new Point(42, 460);
+            lblMarcaPie.Name = "lblMarcaPie";
+            lblMarcaPie.Size = new Size(161, 20);
+            lblMarcaPie.TabIndex = 2;
+            lblMarcaPie.Text = "Laboratorios · Préstamos";
             // 
-            // textBox2
+            // panelLogin
             // 
-            textBox2.Location = new Point(252, 467);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(430, 31);
-            textBox2.TabIndex = 4;
-            textBox2.TextChanged += textBox2_TextChanged;
+            panelLogin.BackColor = Color.White;
+            panelLogin.Controls.Add(lblTitulo);
+            panelLogin.Controls.Add(panelAcento);
+            panelLogin.Controls.Add(lblSubtitulo);
+            panelLogin.Controls.Add(lblUsuario);
+            panelLogin.Controls.Add(txtUsuario);
+            panelLogin.Controls.Add(lblContrasena);
+            panelLogin.Controls.Add(txtContrasena);
+            panelLogin.Controls.Add(btnEntrar);
+            panelLogin.Controls.Add(lblPieLogin);
+            panelLogin.Dock = DockStyle.Fill;
+            panelLogin.Location = new Point(320, 0);
+            panelLogin.Name = "panelLogin";
+            panelLogin.Size = new Size(540, 520);
+            panelLogin.TabIndex = 1;
             // 
-            // label1
+            // lblTitulo
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(251, 331);
-            label1.Name = "label1";
-            label1.Size = new Size(72, 25);
-            label1.TabIndex = 5;
-            label1.Text = "Usuario";
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblTitulo.ForeColor = Color.FromArgb(44, 62, 80);
+            lblTitulo.Location = new Point(100, 90);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(204, 50);
+            lblTitulo.TabIndex = 0;
+            lblTitulo.Text = "Iniciar sesión";
             // 
-            // label2
+            // panelAcento
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(251, 427);
-            label2.Name = "label2";
-            label2.Size = new Size(101, 25);
-            label2.TabIndex = 6;
-            label2.Text = "Contraseña";
+            panelAcento.BackColor = Color.FromArgb(44, 62, 80);
+            panelAcento.Location = new Point(100, 148);
+            panelAcento.Name = "panelAcento";
+            panelAcento.Size = new Size(48, 3);
+            panelAcento.TabIndex = 1;
             // 
-            // button1
+            // lblSubtitulo
             // 
-            button1.Location = new Point(352, 545);
-            button1.Name = "button1";
-            button1.Size = new Size(256, 84);
-            button1.TabIndex = 7;
-            button1.Text = "Iniciar Seción";
-            button1.UseVisualStyleBackColor = true;
+            lblSubtitulo.AutoSize = true;
+            lblSubtitulo.Font = new Font("Segoe UI", 9.5F);
+            lblSubtitulo.ForeColor = Color.FromArgb(110, 118, 126);
+            lblSubtitulo.Location = new Point(100, 162);
+            lblSubtitulo.Name = "lblSubtitulo";
+            lblSubtitulo.Size = new Size(265, 21);
+            lblSubtitulo.TabIndex = 2;
+            lblSubtitulo.Text = "Escribe el rol como usuario y la contraseña de prueba";
             // 
-            // label3
+            // lblUsuario
             // 
-            label3.AutoSize = true;
-            label3.BorderStyle = BorderStyle.FixedSingle;
-            label3.Font = new Font("Arial Black", 16F, FontStyle.Bold);
-            label3.Location = new Point(59, 9);
-            label3.Name = "label3";
-            label3.Size = new Size(964, 47);
-            label3.TabIndex = 0;
-            label3.Text = "SIstema de control de invenatarios y prestamos(SCIP)";
-            label3.Click += label3_Click;
+            lblUsuario.AutoSize = true;
+            lblUsuario.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblUsuario.ForeColor = Color.FromArgb(52, 73, 94);
+            lblUsuario.Location = new Point(100, 215);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(126, 20);
+            lblUsuario.TabIndex = 3;
+            lblUsuario.Text = "Usuario (rol)";
             // 
-            // panel1
+            // txtUsuario
             // 
-            panel1.BackColor = SystemColors.Control;
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(panel2);
-            panel1.Controls.Add(textBox1);
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(radioButton3);
-            panel1.Controls.Add(textBox2);
-            panel1.Controls.Add(button1);
-            panel1.Controls.Add(radioButton2);
-            panel1.Controls.Add(radioButton1);
-            panel1.Controls.Add(label1);
-            panel1.ForeColor = SystemColors.ControlText;
-            panel1.Location = new Point(81, 74);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(914, 657);
-            panel1.TabIndex = 9;
-            panel1.Paint += panel1_Paint;
+            txtUsuario.BorderStyle = BorderStyle.FixedSingle;
+            txtUsuario.Font = new Font("Segoe UI", 11F);
+            txtUsuario.Location = new Point(100, 238);
+            txtUsuario.Name = "txtUsuario";
+            txtUsuario.Size = new Size(340, 32);
+            txtUsuario.TabIndex = 0;
             // 
-            // panel2
+            // lblContrasena
             // 
-            panel2.BorderStyle = BorderStyle.FixedSingle;
-            panel2.Controls.Add(label4);
-            panel2.ForeColor = Color.Black;
-            panel2.Location = new Point(75, 24);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(745, 123);
-            panel2.TabIndex = 8;
+            lblContrasena.AutoSize = true;
+            lblContrasena.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblContrasena.ForeColor = Color.FromArgb(52, 73, 94);
+            lblContrasena.Location = new Point(100, 292);
+            lblContrasena.Name = "lblContrasena";
+            lblContrasena.Size = new Size(83, 20);
+            lblContrasena.TabIndex = 4;
+            lblContrasena.Text = "Contraseña";
             // 
-            // label4
+            // txtContrasena
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Arial Narrow", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label4.Location = new Point(234, 34);
-            label4.Name = "label4";
-            label4.Size = new Size(299, 57);
-            label4.TabIndex = 0;
-            label4.Text = "Inicio de seción";
+            txtContrasena.BorderStyle = BorderStyle.FixedSingle;
+            txtContrasena.Font = new Font("Segoe UI", 11F);
+            txtContrasena.Location = new Point(100, 315);
+            txtContrasena.Name = "txtContrasena";
+            txtContrasena.Size = new Size(340, 32);
+            txtContrasena.TabIndex = 1;
+            txtContrasena.UseSystemPasswordChar = true;
+            // 
+            // btnEntrar
+            // 
+            btnEntrar.BackColor = Color.FromArgb(44, 62, 80);
+            btnEntrar.FlatAppearance.BorderSize = 0;
+            btnEntrar.FlatStyle = FlatStyle.Flat;
+            btnEntrar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnEntrar.ForeColor = Color.White;
+            btnEntrar.Location = new Point(100, 380);
+            btnEntrar.Name = "btnEntrar";
+            btnEntrar.Size = new Size(340, 42);
+            btnEntrar.TabIndex = 2;
+            btnEntrar.Text = "Entrar";
+            btnEntrar.UseVisualStyleBackColor = false;
+            // 
+            // lblPieLogin
+            // 
+            lblPieLogin.AutoSize = true;
+            lblPieLogin.Font = new Font("Segoe UI", 8.5F);
+            lblPieLogin.ForeColor = Color.FromArgb(149, 157, 165);
+            lblPieLogin.Location = new Point(100, 448);
+            lblPieLogin.Name = "lblPieLogin";
+            lblPieLogin.Size = new Size(213, 20);
+            lblPieLogin.TabIndex = 5;
+            lblPieLogin.Text = "SCIP · Control de préstamos";
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1035, 743);
-            Controls.Add(panel1);
-            Controls.Add(label3);
+            BackColor = Color.White;
+            ClientSize = new Size(860, 520);
+            Controls.Add(panelLogin);
+            Controls.Add(panelMarca);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "Form1";
-            Text = "Form1";
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "SCIP - Iniciar sesión";
+            panelMarca.ResumeLayout(false);
+            panelMarca.PerformLayout();
+            panelLogin.ResumeLayout(false);
+            panelLogin.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private RadioButton radioButton1;
-        private RadioButton radioButton2;
-        private RadioButton radioButton3;
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private Label label1;
-        private Label label2;
-        private Button button1;
-        private Label label3;
-        private Panel panel1;
-        private Panel panel2;
-        private Label label4;
+        private Panel panelMarca;
+        private Label lblMarca;
+        private Label lblMarcaDescripcion;
+        private Label lblMarcaPie;
+        private Panel panelLogin;
+        private Label lblTitulo;
+        private Panel panelAcento;
+        private Label lblSubtitulo;
+        private Label lblUsuario;
+        private TextBox txtUsuario;
+        private Label lblContrasena;
+        private TextBox txtContrasena;
+        private Button btnEntrar;
+        private Label lblPieLogin;
     }
 }
