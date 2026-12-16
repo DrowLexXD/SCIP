@@ -35,7 +35,7 @@ namespace Gestordeprestamo
                 if (MySqlConexion != null)
                     return true;
                 //Abrimos una nueva conexión.
-                string conectionString = "server = localhost; user = root; database = discosbd; port = 3306; password = " ;
+                string conectionString = "server = localhost; user = root; database = Scipdb; port = 3306; password = " ;
                 MySqlConexion = new MySqlConnection(conectionString);
                 MySqlConexion.Open();
                 //sqlConexion.State = ConnectionState.Open;
