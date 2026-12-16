@@ -70,9 +70,9 @@ namespace Gestordeprestamo
             layoutPrincipal.Margin = new Padding(0);
             layoutPrincipal.Name = "layoutPrincipal";
             layoutPrincipal.RowCount = 4;
-            layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 130F));
-            layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 150F));
+            layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 200F));
             layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
             layoutPrincipal.Size = new Size(900, 600);
             layoutPrincipal.TabIndex = 0;
@@ -97,7 +97,7 @@ namespace Gestordeprestamo
             grpDatos.Margin = new Padding(10, 8, 10, 4);
             grpDatos.Name = "grpDatos";
             grpDatos.Padding = new Padding(8);
-            grpDatos.Size = new Size(880, 118);
+            grpDatos.Size = new Size(880, 138);
             grpDatos.TabIndex = 0;
             grpDatos.TabStop = false;
             grpDatos.Text = "Datos del Préstamo";
@@ -297,7 +297,7 @@ namespace Gestordeprestamo
             grpDetalles.Margin = new Padding(10, 4, 10, 4);
             grpDetalles.Name = "grpDetalles";
             grpDetalles.Padding = new Padding(8);
-            grpDetalles.Size = new Size(880, 142);
+            grpDetalles.Size = new Size(880, 192);
             grpDetalles.TabIndex = 2;
             grpDetalles.TabStop = false;
             grpDetalles.Text = "Detalles de Entrega";
@@ -307,7 +307,7 @@ namespace Gestordeprestamo
             lblEstatusEntrega.AutoSize = true;
             lblEstatusEntrega.Font = new Font("Segoe UI", 9F);
             lblEstatusEntrega.ForeColor = Color.FromArgb(70, 78, 84);
-            lblEstatusEntrega.Location = new Point(12, 14);
+            lblEstatusEntrega.Location = new Point(12, 18);
             lblEstatusEntrega.Name = "lblEstatusEntrega";
             lblEstatusEntrega.Size = new Size(61, 20);
             lblEstatusEntrega.TabIndex = 0;
@@ -315,7 +315,7 @@ namespace Gestordeprestamo
             // 
             // txtEstatusEntrega
             // 
-            txtEstatusEntrega.Location = new Point(12, 34);
+            txtEstatusEntrega.Location = new Point(12, 38);
             txtEstatusEntrega.Name = "txtEstatusEntrega";
             txtEstatusEntrega.ReadOnly = true;
             txtEstatusEntrega.Size = new Size(140, 27);
@@ -326,7 +326,7 @@ namespace Gestordeprestamo
             chkDano.AutoSize = true;
             chkDano.Font = new Font("Segoe UI", 9F);
             chkDano.ForeColor = Color.FromArgb(70, 78, 84);
-            chkDano.Location = new Point(172, 36);
+            chkDano.Location = new Point(172, 40);
             chkDano.Name = "chkDano";
             chkDano.Size = new Size(129, 24);
             chkDano.TabIndex = 2;
@@ -338,7 +338,7 @@ namespace Gestordeprestamo
             chkExtravio.AutoSize = true;
             chkExtravio.Font = new Font("Segoe UI", 9F);
             chkExtravio.ForeColor = Color.FromArgb(70, 78, 84);
-            chkExtravio.Location = new Point(316, 36);
+            chkExtravio.Location = new Point(316, 40);
             chkExtravio.Name = "chkExtravio";
             chkExtravio.Size = new Size(89, 24);
             chkExtravio.TabIndex = 3;
@@ -350,7 +350,7 @@ namespace Gestordeprestamo
             chkAdeudoCubierto.AutoSize = true;
             chkAdeudoCubierto.Font = new Font("Segoe UI", 9F);
             chkAdeudoCubierto.ForeColor = Color.FromArgb(70, 78, 84);
-            chkAdeudoCubierto.Location = new Point(420, 36);
+            chkAdeudoCubierto.Location = new Point(420, 40);
             chkAdeudoCubierto.Name = "chkAdeudoCubierto";
             chkAdeudoCubierto.Size = new Size(150, 24);
             chkAdeudoCubierto.TabIndex = 4;
@@ -362,7 +362,7 @@ namespace Gestordeprestamo
             lblObservaciones.AutoSize = true;
             lblObservaciones.Font = new Font("Segoe UI", 9F);
             lblObservaciones.ForeColor = Color.FromArgb(70, 78, 84);
-            lblObservaciones.Location = new Point(12, 72);
+            lblObservaciones.Location = new Point(12, 78);
             lblObservaciones.Name = "lblObservaciones";
             lblObservaciones.Size = new Size(106, 20);
             lblObservaciones.TabIndex = 5;
@@ -371,11 +371,11 @@ namespace Gestordeprestamo
             // txtObservaciones
             // 
             txtObservaciones.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtObservaciones.Location = new Point(12, 92);
+            txtObservaciones.Location = new Point(12, 98);
             txtObservaciones.Multiline = true;
             txtObservaciones.Name = "txtObservaciones";
             txtObservaciones.ScrollBars = ScrollBars.Vertical;
-            txtObservaciones.Size = new Size(850, 38);
+            txtObservaciones.Size = new Size(850, 58);
             txtObservaciones.TabIndex = 6;
             // 
             // panelBotones

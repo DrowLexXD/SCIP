@@ -70,7 +70,7 @@ namespace Gestordeprestamo
             layoutPrincipal.Margin = new Padding(0);
             layoutPrincipal.Name = "layoutPrincipal";
             layoutPrincipal.RowCount = 3;
-            layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 150F));
+            layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 170F));
             layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layoutPrincipal.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
             layoutPrincipal.Size = new Size(900, 600);
@@ -97,7 +97,7 @@ namespace Gestordeprestamo
             grpDatos.Margin = new Padding(10, 8, 10, 4);
             grpDatos.Name = "grpDatos";
             grpDatos.Padding = new Padding(8);
-            grpDatos.Size = new Size(880, 138);
+            grpDatos.Size = new Size(880, 158);
             grpDatos.TabIndex = 0;
             grpDatos.TabStop = false;
             grpDatos.Text = "Datos del Préstamo";
@@ -163,7 +163,7 @@ namespace Gestordeprestamo
             lblFechaPrestamo.AutoSize = true;
             lblFechaPrestamo.Font = new Font("Segoe UI", 9F);
             lblFechaPrestamo.ForeColor = Color.FromArgb(70, 78, 84);
-            lblFechaPrestamo.Location = new Point(12, 78);
+            lblFechaPrestamo.Location = new Point(12, 86);
             lblFechaPrestamo.Name = "lblFechaPrestamo";
             lblFechaPrestamo.Size = new Size(118, 20);
             lblFechaPrestamo.TabIndex = 6;
@@ -172,7 +172,7 @@ namespace Gestordeprestamo
             // dtpFechaPrestamo
             // 
             dtpFechaPrestamo.Format = DateTimePickerFormat.Short;
-            dtpFechaPrestamo.Location = new Point(12, 100);
+            dtpFechaPrestamo.Location = new Point(12, 108);
             dtpFechaPrestamo.Name = "dtpFechaPrestamo";
             dtpFechaPrestamo.Size = new Size(150, 27);
             dtpFechaPrestamo.TabIndex = 7;
@@ -182,7 +182,7 @@ namespace Gestordeprestamo
             lblFechaDevolucion.AutoSize = true;
             lblFechaDevolucion.Font = new Font("Segoe UI", 9F);
             lblFechaDevolucion.ForeColor = Color.FromArgb(70, 78, 84);
-            lblFechaDevolucion.Location = new Point(174, 78);
+            lblFechaDevolucion.Location = new Point(174, 86);
             lblFechaDevolucion.Name = "lblFechaDevolucion";
             lblFechaDevolucion.Size = new Size(126, 20);
             lblFechaDevolucion.TabIndex = 8;
@@ -191,7 +191,7 @@ namespace Gestordeprestamo
             // dtpFechaDevolucion
             // 
             dtpFechaDevolucion.Format = DateTimePickerFormat.Short;
-            dtpFechaDevolucion.Location = new Point(174, 100);
+            dtpFechaDevolucion.Location = new Point(174, 108);
             dtpFechaDevolucion.Name = "dtpFechaDevolucion";
             dtpFechaDevolucion.Size = new Size(150, 27);
             dtpFechaDevolucion.TabIndex = 9;
@@ -201,7 +201,7 @@ namespace Gestordeprestamo
             lblObservaciones.AutoSize = true;
             lblObservaciones.Font = new Font("Segoe UI", 9F);
             lblObservaciones.ForeColor = Color.FromArgb(70, 78, 84);
-            lblObservaciones.Location = new Point(338, 78);
+            lblObservaciones.Location = new Point(338, 86);
             lblObservaciones.Name = "lblObservaciones";
             lblObservaciones.Size = new Size(106, 20);
             lblObservaciones.TabIndex = 10;
@@ -210,11 +210,11 @@ namespace Gestordeprestamo
             // txtObservaciones
             // 
             txtObservaciones.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtObservaciones.Location = new Point(338, 100);
+            txtObservaciones.Location = new Point(338, 108);
             txtObservaciones.Multiline = true;
             txtObservaciones.Name = "txtObservaciones";
             txtObservaciones.ScrollBars = ScrollBars.Vertical;
-            txtObservaciones.Size = new Size(529, 30);
+            txtObservaciones.Size = new Size(529, 38);
             txtObservaciones.TabIndex = 11;
             // 
             // grpEjemplares

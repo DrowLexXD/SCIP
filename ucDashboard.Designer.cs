@@ -116,7 +116,7 @@ namespace Gestordeprestamo
             lblSubtitulo.Name = "lblSubtitulo";
             lblSubtitulo.Size = new Size(309, 20);
             lblSubtitulo.TabIndex = 1;
-            lblSubtitulo.Text = "Resumen general de préstamos y existencias";
+            lblSubtitulo.Text = "Resumen real de préstamos, atrasos y existencias";
             // 
             // cmbLaboratorio
             // 
@@ -198,7 +198,7 @@ namespace Gestordeprestamo
             lblTituloActivos.Name = "lblTituloActivos";
             lblTituloActivos.Size = new Size(201, 26);
             lblTituloActivos.TabIndex = 0;
-            lblTituloActivos.Text = "ACTIVOS";
+            lblTituloActivos.Text = "PRÉSTAMOS ACTIVOS";
             lblTituloActivos.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblValorActivos
@@ -282,7 +282,7 @@ namespace Gestordeprestamo
             lblTituloBajas.Name = "lblTituloBajas";
             lblTituloBajas.Size = new Size(201, 26);
             lblTituloBajas.TabIndex = 0;
-            lblTituloBajas.Text = "EN BAJA";
+            lblTituloBajas.Text = "MATERIALES EN BAJA";
             lblTituloBajas.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblValorBajas
@@ -324,7 +324,7 @@ namespace Gestordeprestamo
             lblTituloPrestados.Name = "lblTituloPrestados";
             lblTituloPrestados.Size = new Size(201, 26);
             lblTituloPrestados.TabIndex = 0;
-            lblTituloPrestados.Text = "PRESTADOS";
+            lblTituloPrestados.Text = "EJEMPLARES PRESTADOS";
             lblTituloPrestados.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblValorPrestados

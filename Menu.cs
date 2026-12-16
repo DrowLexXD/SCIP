@@ -29,13 +29,17 @@ namespace Gestordeprestamo
             btnDashboard.Click += btnDashboard_Click;
             btnPrestamos.Click += btnPrestamos_Click;
             btnDevoluciones.Click += btnDevoluciones_Click;
+            btnMateriales.Click += (_, _) => CargarVista(new FormEmbedder(new Form2()));
+            btnLabs.Click += (_, _) => CargarVista(new FormEmbedder(new CatLaboratorio()));
+            btnLaborator.Click += (_, _) => CargarVista(new FormEmbedder(new CatLaboratorista()));
+            btnAlumnos.Click += (_, _) => CargarVista(new FormEmbedder(new CatAlumnos()));
 
             ActualizarEncabezado();
             ConfigurarPermisos();
 
             if (EsAlumno)
             {
-                CargarVista(new ucAlumnoPendientes(_matricula));
+                CargarVista(new AlumnoMaterialesForm(_matricula));
             }
             else
             {
@@ -43,93 +47,56 @@ namespace Gestordeprestamo
             }
         }
 
-        private bool EsAdministrador =>
-            string.Equals(_rol, "Administrador", StringComparison.OrdinalIgnoreCase);
-
-        private bool EsAlumno =>
-            string.Equals(_rol, "Alumno", StringComparison.OrdinalIgnoreCase);
+        private bool EsAdministrador => string.Equals(_rol, "Administrador", StringComparison.OrdinalIgnoreCase);
+        private bool EsAlumno => string.Equals(_rol, "Alumno", StringComparison.OrdinalIgnoreCase);
 
         private void ActualizarEncabezado()
         {
             string texto = $"{_nombreUsuario}  ·  {_rol}";
-
-            if (EsAlumno && !string.IsNullOrWhiteSpace(_matricula))
-            {
-                texto += $"  ·  {_matricula}";
-            }
-            else if (!EsAdministrador && !string.IsNullOrWhiteSpace(_laboratorioAsignado))
-            {
-                texto += $"  ·  {_laboratorioAsignado}";
-            }
-
+            if (EsAlumno && !string.IsNullOrWhiteSpace(_matricula)) texto += $"  ·  {_matricula}";
+            else if (!EsAdministrador && !string.IsNullOrWhiteSpace(_laboratorioAsignado)) texto += $"  ·  {_laboratorioAsignado}";
             lblUsuario.Text = texto;
         }
 
         private void ConfigurarPermisos()
         {
+            btnCerrar.Click += (_, _) => { SesionActual.CerrandoSesion = true; DialogResult = DialogResult.OK; Close(); };
             if (EsAdministrador)
             {
+                btnPrestamos.Visible = false;
+                btnDevoluciones.Visible = false;
                 return;
             }
-
-            if (EsAlumno)
-            {
-                panelLateral.Visible = false;
-                return;
-            }
-
+            if (EsAlumno) { panelLateral.Visible = false; return; }
             btnLabs.Visible = false;
             btnLaborator.Visible = false;
             btnAlumnos.Visible = false;
-            btnPendientes.Visible = false;
             btnMateriales.Visible = true;
             btnDashboard.Visible = true;
             btnPrestamos.Visible = true;
             btnDevoluciones.Visible = true;
         }
 
-        private void btnDashboard_Click(object? sender, EventArgs e)
+        private void Abrir(Form form)
         {
-            CargarVista(new ucDashboard(EsAdministrador ? string.Empty : _laboratorioAsignado));
+            try { form.ShowDialog(this); }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "SCIP", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            finally { form.Dispose(); }
         }
 
-        private void btnPrestamos_Click(object? sender, EventArgs e)
-        {
-            CargarVista(new ucPrestamoRegistro());
-        }
-
-        private void btnDevoluciones_Click(object? sender, EventArgs e)
-        {
-            CargarVista(new ucDevoluciones());
-        }
+        private void btnDashboard_Click(object? sender, EventArgs e) => CargarVista(new ucDashboard(EsAdministrador ? string.Empty : _laboratorioAsignado));
+        private void btnPrestamos_Click(object? sender, EventArgs e) => CargarVista(new ucPrestamoRegistro());
+        private void btnDevoluciones_Click(object? sender, EventArgs e) => CargarVista(new ucDevoluciones());
 
         private void CargarVista(UserControl vista)
         {
             try
             {
-                if (_vistaActual != null)
-                {
-                    pnlcontenedor.Controls.Remove(_vistaActual);
-                    _vistaActual.Dispose();
-                    _vistaActual = null;
-                }
-
-                foreach (Control control in pnlcontenedor.Controls.Cast<Control>().ToList())
-                {
-                    pnlcontenedor.Controls.Remove(control);
-                    control.Dispose();
-                }
-
-                _vistaActual = vista;
-                vista.Dock = DockStyle.Fill;
-                pnlcontenedor.Controls.Add(vista);
-                vista.BringToFront();
+                if (_vistaActual != null) { pnlcontenedor.Controls.Remove(_vistaActual); _vistaActual.Dispose(); _vistaActual = null; }
+                foreach (Control control in pnlcontenedor.Controls.Cast<Control>().ToList()) { pnlcontenedor.Controls.Remove(control); control.Dispose(); }
+                _vistaActual = vista; vista.Dock = DockStyle.Fill; pnlcontenedor.Controls.Add(vista); vista.BringToFront();
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, "No se pudo cargar el módulo solicitado.\n" + ex.Message,
-                    "SCIP", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch (Exception ex) { MessageBox.Show(this, "No se pudo cargar el módulo solicitado.\n" + ex.Message, "SCIP", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
     }
 
@@ -139,5 +106,12 @@ namespace Gestordeprestamo
         public static string Rol { get; set; } = "Administrador";
         public static string Laboratorio { get; set; } = string.Empty;
         public static string Matricula { get; set; } = string.Empty;
+        public static string? MatriculaUsuario { get; set; }
+        public static bool CerrandoSesion { get; set; }
+        public static void ExigirAdministrador()
+        {
+            if (!string.Equals(Rol, "Administrador", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Solo el administrador puede modificar el catálogo.");
+        }
     }
 }

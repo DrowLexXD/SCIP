@@ -26,8 +26,8 @@ namespace Gestordeprestamo
                 dgvEjemplares.CellValueChanged += dgvEjemplares_CellValueChanged;
                 txtFolio.KeyDown += txtFolio_KeyDown;
 
-                txtFolio.Text = "PREST-0014";
-                BuscarPrestamo();
+                txtFolio.Clear();
+                btnRegistrar.Enabled = false;
             }
             catch (Exception ex)
             {
@@ -71,7 +71,12 @@ namespace Gestordeprestamo
                     return;
                 }
 
-                var prestamo = PrestamoRepository.BuscarPrestamo(folio);
+                if (!int.TryParse(folio, out int idPrestamo))
+                {
+                    MessageBox.Show(this, "El folio debe ser numérico.", "Devoluciones", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                var prestamo = PrestamoRepository.BuscarPrestamo(idPrestamo);
                 if (prestamo == null)
                 {
                     LimpiarCampos();
@@ -107,13 +112,14 @@ namespace Gestordeprestamo
                 dgvEjemplares.Rows.Clear();
                 foreach (var ejemplar in prestamo.Ejemplares)
                 {
-                    bool entregado = prestamo.EjemplaresDevueltos.Contains(ejemplar.EjemplarId);
+                    bool entregado = prestamo.EjemplaresDevueltos.Contains(ejemplar.IdEjemplar);
                     int indice = dgvEjemplares.Rows.Add(
                         entregado,
-                        ejemplar.EjemplarId,
+                        ejemplar.NumEjemplar,
                         ejemplar.Clave,
                         ejemplar.MaterialDescripcion,
                         ejemplar.CostoDevolucion.ToString("C2"));
+                    dgvEjemplares.Rows[indice].Cells[colEjemplar.Index].Tag = ejemplar.IdEjemplar;
 
                     if (entregado)
                     {
@@ -124,7 +130,8 @@ namespace Gestordeprestamo
 
                 chkDano.Checked = false;
                 chkExtravio.Checked = false;
-                chkAdeudoCubierto.Checked = false;
+                    chkAdeudoCubierto.Checked = false;
+                btnRegistrar.Enabled = !string.Equals(prestamo.Estatus, "DEVUELTO", StringComparison.OrdinalIgnoreCase);
             }
             finally
             {
@@ -213,25 +220,14 @@ namespace Gestordeprestamo
                     return;
                 }
 
-                var entregados = new List<string>();
+                var entregados = new List<int>();
                 bool hayFaltantes = false;
-
                 foreach (DataGridViewRow row in dgvEjemplares.Rows)
                 {
-                    string id = Convert.ToString(row.Cells[colEjemplar.Index].Value) ?? string.Empty;
+                    int idEj = Convert.ToInt32(row.Cells[colEjemplar.Index].Tag);
                     bool marcado = Convert.ToBoolean(row.Cells[colEntregar.Index].Value ?? false);
-
-                    if (marcado)
-                    {
-                        if (!entregados.Contains(id))
-                        {
-                            entregados.Add(id);
-                        }
-                    }
-                    else
-                    {
-                        hayFaltantes = true;
-                    }
+                    if (marcado) { if (!entregados.Contains(idEj)) entregados.Add(idEj); }
+                    else { hayFaltantes = true; }
                 }
 
                 if (entregados.Count == 0 && !chkExtravio.Checked)
@@ -255,7 +251,7 @@ namespace Gestordeprestamo
                     return;
                 }
 
-                PrestamoRepository.RegistrarDevolucion(_prestamoActual, entregados, estatus, txtObservaciones.Text.Trim());
+                PrestamoRepository.RegistrarDevolucion(_prestamoActual.IdPrestamo, entregados, estatus, txtObservaciones.Text.Trim(), chkDano.Checked ? 0m : 0m, chkAdeudoCubierto.Checked, chkExtravio.Checked ? 0m : 0m, chkAdeudoCubierto.Checked);
 
                 string mensaje = $"Devolución registrada. El préstamo {_prestamoActual.Folio} quedó con estatus {estatus}.";
                 if (estatus == "PENDIENTE_ENTREGA")
@@ -264,7 +260,13 @@ namespace Gestordeprestamo
                 }
 
                 MessageBox.Show(this, mensaje, "Devoluciones", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                MostrarPrestamo(_prestamoActual);
+
+                var actualizado = PrestamoRepository.BuscarPrestamo(_prestamoActual.IdPrestamo) ?? _prestamoActual;
+                _prestamoActual = actualizado;
+                txtEstatus.Text = actualizado.Estatus;
+                txtEstatusEntrega.Text = actualizado.Estatus;
+                ActualizarEjemplaresDevueltosEnGrid(actualizado);
+                btnRegistrar.Enabled = !string.Equals(actualizado.Estatus, "DEVUELTO", StringComparison.OrdinalIgnoreCase);
             }
             catch (Exception ex)
             {
@@ -285,6 +287,7 @@ namespace Gestordeprestamo
             try
             {
                 _prestamoActual = null;
+                btnRegistrar.Enabled = false;
                 txtFolio.Clear();
                 txtNombre.Clear();
                 txtEstatus.Clear();
@@ -296,6 +299,28 @@ namespace Gestordeprestamo
                 chkExtravio.Checked = false;
                 chkAdeudoCubierto.Checked = false;
                 dgvEjemplares.Rows.Clear();
+            }
+            finally
+            {
+                _actualizando = false;
+            }
+        }
+
+        private void ActualizarEjemplaresDevueltosEnGrid(Prestamo prestamo)
+        {
+            _actualizando = true;
+
+            try
+            {
+                foreach (DataGridViewRow row in dgvEjemplares.Rows)
+                {
+                    int idEjemplar = Convert.ToInt32(row.Cells[colEjemplar.Index].Tag);
+                    bool devuelto = prestamo.EjemplaresDevueltos.Contains(idEjemplar);
+                    var celda = row.Cells[colEntregar.Index];
+                    celda.Value = devuelto;
+                    celda.ReadOnly = devuelto;
+                    celda.Style.BackColor = devuelto ? Color.Gainsboro : SystemColors.Window;
+                }
             }
             finally
             {

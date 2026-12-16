@@ -26,7 +26,7 @@ namespace Gestordeprestamo
 
         public override string ToString()
         {
-            return Nombre + " - " + Nomb;
+            return Nombre;
         }
     }
 }

@@ -41,7 +41,6 @@
             btnLabs = new Button();
             btnLaborator = new Button();
             btnAlumnos = new Button();
-            btnPendientes = new Button();
             pnlcontenedor = new Panel();
             panelTop.SuspendLayout();
             panelLateral.SuspendLayout();
@@ -87,6 +86,7 @@
             // btnCerrar
             // 
             btnCerrar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCerrar.ForeColor = SystemColors.ActiveCaptionText;
             btnCerrar.Location = new Point(1239, 18);
             btnCerrar.Margin = new Padding(4);
             btnCerrar.Name = "btnCerrar";
@@ -107,7 +107,6 @@
             panelLateral.Controls.Add(btnLabs);
             panelLateral.Controls.Add(btnLaborator);
             panelLateral.Controls.Add(btnAlumnos);
-            panelLateral.Controls.Add(btnPendientes);
             panelLateral.Dock = DockStyle.Left;
             panelLateral.Location = new Point(0, 74);
             panelLateral.Margin = new Padding(4);
@@ -210,18 +209,6 @@
             btnAlumnos.Text = "ALUMNOS";
             btnAlumnos.UseVisualStyleBackColor = false;
             // 
-            // btnPendientes
-            // 
-            btnPendientes.BackColor = Color.FromArgb(44, 62, 80);
-            btnPendientes.ForeColor = SystemColors.ButtonHighlight;
-            btnPendientes.Location = new Point(19, 489);
-            btnPendientes.Margin = new Padding(4);
-            btnPendientes.Name = "btnPendientes";
-            btnPendientes.Size = new Size(188, 50);
-            btnPendientes.TabIndex = 8;
-            btnPendientes.Text = "PENDIENTES";
-            btnPendientes.UseVisualStyleBackColor = false;
-            // 
             // pnlcontenedor
             // 
             pnlcontenedor.BackColor = Color.White;
@@ -266,7 +253,6 @@
         private Button btnLabs;
         private Button btnLaborator;
         private Button btnAlumnos;
-        private Button btnPendientes;
         private Panel pnlcontenedor;
     }
 }

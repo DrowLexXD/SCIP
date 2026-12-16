@@ -68,7 +68,7 @@ namespace Gestordeprestamo
                 {
                     foreach (var ejemplar in prestamo.Ejemplares)
                     {
-                        if (prestamo.EjemplaresDevueltos.Contains(ejemplar.EjemplarId))
+                        if (prestamo.EjemplaresDevueltos.Contains(ejemplar.IdEjemplar))
                         {
                             continue;
                         }
@@ -77,8 +77,8 @@ namespace Gestordeprestamo
                             StringComparison.OrdinalIgnoreCase);
 
                         dgvPendientes.Rows.Add(
-                            prestamo.Folio,
-                            ejemplar.EjemplarId,
+                            prestamo.IdPrestamo,
+                            ejemplar.NumEjemplar,
                             ejemplar.Clave,
                             ejemplar.MaterialDescripcion,
                             ejemplar.Laboratorio,
