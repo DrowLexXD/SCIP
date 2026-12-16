@@ -130,7 +130,7 @@ namespace Gestordeprestamo
 
                 chkDano.Checked = false;
                 chkExtravio.Checked = false;
-                    chkAdeudoCubierto.Checked = false;
+                chkAdeudoCubierto.Checked = false;
                 btnRegistrar.Enabled = !string.Equals(prestamo.Estatus, "DEVUELTO", StringComparison.OrdinalIgnoreCase);
             }
             finally
@@ -332,6 +332,11 @@ namespace Gestordeprestamo
         {
             MessageBox.Show(this, mensaje + "\n" + ex.Message, "Devoluciones",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private void grpDatos_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

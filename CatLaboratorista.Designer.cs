@@ -35,6 +35,9 @@
             lblMenu = new Label();
             label1 = new Label();
             groupBox1 = new GroupBox();
+            cb_IDLaboratorista = new ComboBox();
+            cb_IDUsuario = new ComboBox();
+            label7 = new Label();
             bt_Habilitar = new Button();
             bt_Registrar = new Button();
             bt_Modificar = new Button();
@@ -47,9 +50,6 @@
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
-            label7 = new Label();
-            cb_IDUsuario = new ComboBox();
-            cb_IDLaboratorista = new ComboBox();
             label8 = new Label();
             dgv_Laboratoristas = new DataGridView();
             bt_Salir = new Button();
@@ -151,6 +151,31 @@
             groupBox1.TabIndex = 5;
             groupBox1.TabStop = false;
             groupBox1.Text = "Datos";
+            // 
+            // cb_IDLaboratorista
+            // 
+            cb_IDLaboratorista.FormattingEnabled = true;
+            cb_IDLaboratorista.Location = new Point(746, 265);
+            cb_IDLaboratorista.Name = "cb_IDLaboratorista";
+            cb_IDLaboratorista.Size = new Size(358, 32);
+            cb_IDLaboratorista.TabIndex = 15;
+            // 
+            // cb_IDUsuario
+            // 
+            cb_IDUsuario.FormattingEnabled = true;
+            cb_IDUsuario.Location = new Point(746, 167);
+            cb_IDUsuario.Name = "cb_IDUsuario";
+            cb_IDUsuario.Size = new Size(358, 32);
+            cb_IDUsuario.TabIndex = 14;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(591, 170);
+            label7.Name = "label7";
+            label7.Size = new Size(137, 24);
+            label7.TabIndex = 13;
+            label7.Text = "ID Usuario: ";
             // 
             // bt_Habilitar
             // 
@@ -260,31 +285,6 @@
             label2.Size = new Size(182, 24);
             label2.TabIndex = 0;
             label2.Text = "Num. Empleado:";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(591, 170);
-            label7.Name = "label7";
-            label7.Size = new Size(137, 24);
-            label7.TabIndex = 13;
-            label7.Text = "ID Usuario: ";
-            // 
-            // cb_IDUsuario
-            // 
-            cb_IDUsuario.FormattingEnabled = true;
-            cb_IDUsuario.Location = new Point(746, 167);
-            cb_IDUsuario.Name = "cb_IDUsuario";
-            cb_IDUsuario.Size = new Size(358, 32);
-            cb_IDUsuario.TabIndex = 14;
-            // 
-            // cb_IDLaboratorista
-            // 
-            cb_IDLaboratorista.FormattingEnabled = true;
-            cb_IDLaboratorista.Location = new Point(746, 265);
-            cb_IDLaboratorista.Name = "cb_IDLaboratorista";
-            cb_IDLaboratorista.Size = new Size(358, 32);
-            cb_IDLaboratorista.TabIndex = 15;
             // 
             // label8
             // 

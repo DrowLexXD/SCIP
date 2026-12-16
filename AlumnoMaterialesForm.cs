@@ -25,4 +25,16 @@ internal sealed class AlumnoMaterialesForm : UserControl
             catch (Exception ex) { MessageBox.Show(FindForm(), ex.Message, "SCIP", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         };
     }
+
+    private void InitializeComponent()
+    {
+        SuspendLayout();
+        // 
+        // AlumnoMaterialesForm
+        // 
+        Name = "AlumnoMaterialesForm";
+        Size = new Size(1067, 791);
+        ResumeLayout(false);
+
+    }
 }
