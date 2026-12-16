@@ -74,6 +74,7 @@ namespace Gestordeprestamo
                 objMySqlBD.cerrarConexion();
 
 
+
             }
             catch (Exception ex)
             {
