@@ -22,18 +22,9 @@ namespace Gestordeprestamo
             public int Prestados { get; set; }
         }
 
-        private readonly string _laboratorioAsignado;
-
         public ucDashboard()
-            : this(string.Empty)
-        {
-        }
-
-        public ucDashboard(string laboratorioAsignado)
         {
             InitializeComponent();
-
-            _laboratorioAsignado = laboratorioAsignado?.Trim() ?? string.Empty;
 
             try
             {
@@ -53,15 +44,7 @@ namespace Gestordeprestamo
         {
             string? anterior = cmbLaboratorio.SelectedItem?.ToString();
             cmbLaboratorio.Items.Clear();
-
-            if (!string.IsNullOrWhiteSpace(_laboratorioAsignado))
-            {
-                cmbLaboratorio.Items.Add(_laboratorioAsignado);
-                cmbLaboratorio.SelectedIndex = 0;
-                cmbLaboratorio.Enabled = false;
-                return;
-            }
-
+            cmbLaboratorio.Enabled = true;
             cmbLaboratorio.Items.Add("Todos");
             DataTable labs = MySQLConnection.Consultar(
                 "SELECT Nombre FROM laboratorios WHERE estado='Activo' ORDER BY Nombre");

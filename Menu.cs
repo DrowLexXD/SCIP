@@ -43,7 +43,7 @@ namespace Gestordeprestamo
             }
             else
             {
-                CargarVista(new ucDashboard(EsAdministrador ? string.Empty : _laboratorioAsignado));
+                CargarVista(new ucDashboard());
             }
         }
 
@@ -84,7 +84,7 @@ namespace Gestordeprestamo
             finally { form.Dispose(); }
         }
 
-        private void btnDashboard_Click(object? sender, EventArgs e) => CargarVista(new ucDashboard(EsAdministrador ? string.Empty : _laboratorioAsignado));
+        private void btnDashboard_Click(object? sender, EventArgs e) => CargarVista(new ucDashboard());
         private void btnPrestamos_Click(object? sender, EventArgs e) => CargarVista(new ucPrestamoRegistro());
         private void btnDevoluciones_Click(object? sender, EventArgs e) => CargarVista(new ucDevoluciones());
 
