@@ -35,6 +35,7 @@
             lblMenu = new Label();
             label1 = new Label();
             groupBox1 = new GroupBox();
+            bt_Habilitar = new Button();
             bt_Registrar = new Button();
             button1 = new Button();
             tb_Foto = new TextBox();
@@ -48,9 +49,6 @@
             label3 = new Label();
             label2 = new Label();
             dgv_Materiales = new DataGridView();
-            label7 = new Label();
-            bt_Salir = new Button();
-            bt_Habilitar = new Button();
             ID_Material = new DataGridViewTextBoxColumn();
             Clave_Material = new DataGridViewTextBoxColumn();
             Nombre_Material = new DataGridViewTextBoxColumn();
@@ -58,6 +56,8 @@
             Costo_Material = new DataGridViewTextBoxColumn();
             Foto_Material = new DataGridViewTextBoxColumn();
             Estado_Materiales = new DataGridViewTextBoxColumn();
+            label7 = new Label();
+            bt_Salir = new Button();
             panelTop.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgv_Materiales).BeginInit();
@@ -153,6 +153,17 @@
             groupBox1.TabIndex = 4;
             groupBox1.TabStop = false;
             groupBox1.Text = "Datos";
+            // 
+            // bt_Habilitar
+            // 
+            bt_Habilitar.Enabled = false;
+            bt_Habilitar.Location = new Point(624, 326);
+            bt_Habilitar.Name = "bt_Habilitar";
+            bt_Habilitar.Size = new Size(156, 52);
+            bt_Habilitar.TabIndex = 12;
+            bt_Habilitar.Text = "Habilitar";
+            bt_Habilitar.UseVisualStyleBackColor = true;
+            bt_Habilitar.Click += bt_Habilitar_Click;
             // 
             // bt_Registrar
             // 
@@ -278,38 +289,6 @@
             dgv_Materiales.TabIndex = 5;
             dgv_Materiales.DoubleClick += dgv_Materiales_DoubleClick;
             // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label7.Location = new Point(46, 642);
-            label7.Name = "label7";
-            label7.Size = new Size(1069, 28);
-            label7.TabIndex = 6;
-            label7.Text = "Selecciona un registro para cargar sus datos. Edita, da de baja o habilita el registro con los comandos de la parte superior.";
-            // 
-            // bt_Salir
-            // 
-            bt_Salir.Font = new Font("MS UI Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            bt_Salir.Location = new Point(994, 977);
-            bt_Salir.Name = "bt_Salir";
-            bt_Salir.Size = new Size(156, 52);
-            bt_Salir.TabIndex = 12;
-            bt_Salir.Text = "SALIR";
-            bt_Salir.UseVisualStyleBackColor = true;
-            bt_Salir.Click += bt_Salir_Click;
-            // 
-            // bt_Habilitar
-            // 
-            bt_Habilitar.Enabled = false;
-            bt_Habilitar.Location = new Point(624, 326);
-            bt_Habilitar.Name = "bt_Habilitar";
-            bt_Habilitar.Size = new Size(156, 52);
-            bt_Habilitar.TabIndex = 12;
-            bt_Habilitar.Text = "Habilitar";
-            bt_Habilitar.UseVisualStyleBackColor = true;
-            bt_Habilitar.Click += bt_Habilitar_Click;
-            // 
             // ID_Material
             // 
             ID_Material.HeaderText = "ID";
@@ -351,6 +330,27 @@
             Estado_Materiales.HeaderText = "Estado";
             Estado_Materiales.MinimumWidth = 8;
             Estado_Materiales.Name = "Estado_Materiales";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label7.Location = new Point(46, 642);
+            label7.Name = "label7";
+            label7.Size = new Size(1069, 28);
+            label7.TabIndex = 6;
+            label7.Text = "Selecciona un registro para cargar sus datos. Edita, da de baja o habilita el registro con los comandos de la parte superior.";
+            // 
+            // bt_Salir
+            // 
+            bt_Salir.Font = new Font("MS UI Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            bt_Salir.Location = new Point(994, 977);
+            bt_Salir.Name = "bt_Salir";
+            bt_Salir.Size = new Size(156, 52);
+            bt_Salir.TabIndex = 12;
+            bt_Salir.Text = "SALIR";
+            bt_Salir.UseVisualStyleBackColor = true;
+            bt_Salir.Click += bt_Salir_Click;
             // 
             // Form2
             // 
@@ -399,7 +399,6 @@
         private Button button1;
         private DataGridView dgv_Materiales;
         private Label label7;
-        private Button bt_Salir;
         private Button bt_Habilitar;
         private DataGridViewTextBoxColumn ID_Material;
         private DataGridViewTextBoxColumn Clave_Material;
@@ -408,5 +407,6 @@
         private DataGridViewTextBoxColumn Costo_Material;
         private DataGridViewTextBoxColumn Foto_Material;
         private DataGridViewTextBoxColumn Estado_Materiales;
+        private Button bt_Salir;
     }
 }
