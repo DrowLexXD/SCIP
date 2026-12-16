@@ -42,7 +42,7 @@ namespace Gestordeprestamo
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "Error al ACTUALIZAR los datos el Material", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, "Error al ACTUALIZAR los datos del Material", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -109,7 +109,7 @@ namespace Gestordeprestamo
                 if (!objMySqlBD.conectar())
                     return;
                 //Definimos la consulta a ejecutar.
-                sql.Add("INSERT INTO Materiales VALUES(null,'" + tb_ClaveMateriales.Text + "','" + tb_Nombre.Text + "'," + tb_Descripcion.Text + ",'" + precio + "'," + tb_Foto.Text + ");");
+                sql.Add("INSERT INTO Materiales VALUES(null,'" + tb_ClaveMateriales.Text + "','" + tb_Nombre.Text + "'," + tb_Descripcion.Text + ",'" + precio + "'," + tb_Foto.Text + "'," + "Activo" + ");");
 
                 //Enviamos a ejecutar la consulta y confirmamos el resultado.
                 if (objMySqlBD.ejecutarTransaccion(sql))
@@ -138,12 +138,82 @@ namespace Gestordeprestamo
 
 
             button1.Enabled = true;
+            bt_Habilitar.Enabled = true;
             bt_Registrar.Text = "Cancelar";
         }
 
         private void bt_Salir_Click(object sender, EventArgs e)
         {
             this.Dispose();
+        }
+
+        private void bt_Habilitar_Click(object sender, EventArgs e)
+        {
+            MySQLConnection objMySqlBD = new MySQLConnection();
+            ArrayList sql = new ArrayList();
+            int y = dgv_Materiales.CurrentCellAddress.Y;
+            if (bt_Habilitar.Text == "Habilitar")
+            {
+                try
+                {
+                    //Intentamos conectar a la BD 
+                    if (!objMySqlBD.conectar())
+                        return;
+                    //Definimos la consulta a ejecutar
+                    sql.Add("UPDATE Materiales SET estado = '" + "Activo" + "' WHERE idMateriales= '" + dgv_Materiales.Rows[y].Cells[0].Value + "';");
+                    //Enviamos a ejecutar la consulta y confirmamos el resultado.
+                    if (objMySqlBD.ejecutarTransaccion(sql))
+                    {
+                        MessageBox.Show(this, "El Material se ha ACTUALIZADO correctamente", "Catálogo de Materiales", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    objMySqlBD.cerrarConexion();
+                    cargarDatos();
+                    limpiarCampos();
+                    button1.Enabled = false;
+                    bt_Habilitar.Enabled = false;
+                    bt_Registrar.Text = "Registrar";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, ex.Message, "Error al ACTUALIZAR los datos del Material", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                limpiarCampos();
+                bt_Registrar.Text = "Registrar";
+                bt_Habilitar.Enabled = false;
+                button1.Enabled = false;
+                return;
+            }
+            else
+            {
+                try
+                {
+                    //Intentamos conectar a la BD 
+                    if (!objMySqlBD.conectar())
+                        return;
+                    //Definimos la consulta a ejecutar
+                    sql.Add("UPDATE Laboratorios SET estado = '" + "Inactivo" + "' WHERE idMateriales= '" + dgv_Materiales.Rows[y].Cells[0].Value + "';");
+                    //Enviamos a ejecutar la consulta y confirmamos el resultado.
+                    if (objMySqlBD.ejecutarTransaccion(sql))
+                    {
+                        MessageBox.Show(this, "El Material se ha ACTUALIZADO correctamente", "Catálogo de Materiales", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    objMySqlBD.cerrarConexion();
+                    cargarDatos();
+                    limpiarCampos();
+                    button1.Enabled = false;
+                    bt_Habilitar.Enabled = false;
+                    bt_Registrar.Text = "Registrar";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, ex.Message, "Error al ACTUALIZAR los datos del Material", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                limpiarCampos();
+                bt_Registrar.Text = "Registrar";
+                bt_Habilitar.Enabled = false;
+                button1.Enabled = false;
+                return;
+            }
         }
     }
 
