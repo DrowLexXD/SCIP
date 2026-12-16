@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             panelTop = new Panel();
             lblLogo = new Label();
             lblUsuario = new Label();
@@ -71,6 +72,7 @@
             panelTop.Controls.Add(lblUsuario);
             panelTop.Controls.Add(btnCerrar);
             panelTop.Dock = DockStyle.Top;
+            panelTop.ForeColor = SystemColors.ActiveCaptionText;
             panelTop.Location = new Point(0, 0);
             panelTop.Margin = new Padding(4);
             panelTop.Name = "panelTop";
@@ -157,6 +159,7 @@
             // bt_Habilitar
             // 
             bt_Habilitar.Enabled = false;
+            bt_Habilitar.ForeColor = SystemColors.ActiveCaptionText;
             bt_Habilitar.Location = new Point(624, 326);
             bt_Habilitar.Name = "bt_Habilitar";
             bt_Habilitar.Size = new Size(156, 52);
@@ -167,6 +170,7 @@
             // 
             // bt_Registrar
             // 
+            bt_Registrar.ForeColor = SystemColors.ActiveCaptionText;
             bt_Registrar.Location = new Point(948, 326);
             bt_Registrar.Name = "bt_Registrar";
             bt_Registrar.Size = new Size(156, 52);
@@ -178,6 +182,7 @@
             // button1
             // 
             button1.Enabled = false;
+            button1.ForeColor = SystemColors.ActiveCaptionText;
             button1.Location = new Point(786, 326);
             button1.Name = "button1";
             button1.Size = new Size(156, 52);
@@ -279,6 +284,15 @@
             dgv_Materiales.AllowUserToOrderColumns = true;
             dgv_Materiales.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgv_Materiales.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCells;
+            dgv_Materiales.BackgroundColor = Color.PowderBlue;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.ActiveCaption;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.Info;
+            dataGridViewCellStyle1.SelectionBackColor = Color.DarkBlue;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgv_Materiales.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgv_Materiales.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgv_Materiales.Columns.AddRange(new DataGridViewColumn[] { ID_Material, Clave_Material, Nombre_Material, Descripcion_Material, Costo_Material, Foto_Material, Estado_Materiales });
             dgv_Materiales.Location = new Point(46, 692);
@@ -344,6 +358,7 @@
             // bt_Salir
             // 
             bt_Salir.Font = new Font("MS UI Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            bt_Salir.ForeColor = SystemColors.ActiveCaptionText;
             bt_Salir.Location = new Point(994, 977);
             bt_Salir.Name = "bt_Salir";
             bt_Salir.Size = new Size(156, 52);
@@ -356,6 +371,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(44, 62, 80);
             ClientSize = new Size(1205, 1050);
             Controls.Add(bt_Salir);
             Controls.Add(label7);
@@ -364,6 +380,7 @@
             Controls.Add(label1);
             Controls.Add(lblMenu);
             Controls.Add(panelTop);
+            ForeColor = SystemColors.ButtonHighlight;
             Name = "Form2";
             Text = "Form2";
             Load += Form2_Load;

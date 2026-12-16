@@ -49,14 +49,15 @@
             // 
             // panelTop
             // 
-            panelTop.BackColor = Color.White;
+            panelTop.BackColor = Color.FromArgb(44, 62, 80);
             panelTop.BorderStyle = BorderStyle.FixedSingle;
             panelTop.Controls.Add(lblLogo);
             panelTop.Controls.Add(lblUsuario);
             panelTop.Controls.Add(btnCerrar);
             panelTop.Dock = DockStyle.Top;
+            panelTop.ForeColor = SystemColors.ButtonFace;
             panelTop.Location = new Point(0, 0);
-            panelTop.Margin = new Padding(4, 4, 4, 4);
+            panelTop.Margin = new Padding(4);
             panelTop.Name = "panelTop";
             panelTop.Size = new Size(1375, 74);
             panelTop.TabIndex = 0;
@@ -87,7 +88,7 @@
             // 
             btnCerrar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnCerrar.Location = new Point(1239, 18);
-            btnCerrar.Margin = new Padding(4, 4, 4, 4);
+            btnCerrar.Margin = new Padding(4);
             btnCerrar.Name = "btnCerrar";
             btnCerrar.Size = new Size(119, 40);
             btnCerrar.TabIndex = 2;
@@ -109,9 +110,9 @@
             panelLateral.Controls.Add(btnPendientes);
             panelLateral.Dock = DockStyle.Left;
             panelLateral.Location = new Point(0, 74);
-            panelLateral.Margin = new Padding(4, 4, 4, 4);
+            panelLateral.Margin = new Padding(4);
             panelLateral.Name = "panelLateral";
-            panelLateral.Size = new Size(224, 801);
+            panelLateral.Size = new Size(232, 801);
             panelLateral.TabIndex = 1;
             // 
             // lblMenu
@@ -127,92 +128,108 @@
             // 
             // btnDashboard
             // 
+            btnDashboard.BackColor = Color.FromArgb(44, 62, 80);
+            btnDashboard.ForeColor = SystemColors.ButtonHighlight;
             btnDashboard.Location = new Point(19, 69);
-            btnDashboard.Margin = new Padding(4, 4, 4, 4);
+            btnDashboard.Margin = new Padding(4);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Size = new Size(188, 50);
             btnDashboard.TabIndex = 1;
             btnDashboard.Text = "DASHBOARD";
-            btnDashboard.UseVisualStyleBackColor = true;
+            btnDashboard.UseVisualStyleBackColor = false;
             // 
             // btnPrestamos
             // 
+            btnPrestamos.BackColor = Color.FromArgb(44, 62, 80);
+            btnPrestamos.ForeColor = SystemColors.ButtonHighlight;
             btnPrestamos.Location = new Point(19, 129);
-            btnPrestamos.Margin = new Padding(4, 4, 4, 4);
+            btnPrestamos.Margin = new Padding(4);
             btnPrestamos.Name = "btnPrestamos";
             btnPrestamos.Size = new Size(188, 50);
             btnPrestamos.TabIndex = 2;
             btnPrestamos.Text = "PRÉSTAMOS";
-            btnPrestamos.UseVisualStyleBackColor = true;
+            btnPrestamos.UseVisualStyleBackColor = false;
             // 
             // btnDevoluciones
             // 
+            btnDevoluciones.BackColor = Color.FromArgb(44, 62, 80);
+            btnDevoluciones.ForeColor = SystemColors.ButtonHighlight;
             btnDevoluciones.Location = new Point(19, 189);
-            btnDevoluciones.Margin = new Padding(4, 4, 4, 4);
+            btnDevoluciones.Margin = new Padding(4);
             btnDevoluciones.Name = "btnDevoluciones";
             btnDevoluciones.Size = new Size(188, 50);
             btnDevoluciones.TabIndex = 3;
             btnDevoluciones.Text = "DEVOLUCIONES";
-            btnDevoluciones.UseVisualStyleBackColor = true;
+            btnDevoluciones.UseVisualStyleBackColor = false;
             // 
             // btnMateriales
             // 
+            btnMateriales.BackColor = Color.FromArgb(44, 62, 80);
+            btnMateriales.ForeColor = SystemColors.ButtonHighlight;
             btnMateriales.Location = new Point(19, 249);
-            btnMateriales.Margin = new Padding(4, 4, 4, 4);
+            btnMateriales.Margin = new Padding(4);
             btnMateriales.Name = "btnMateriales";
             btnMateriales.Size = new Size(188, 50);
             btnMateriales.TabIndex = 4;
             btnMateriales.Text = "MATERIALES";
-            btnMateriales.UseVisualStyleBackColor = true;
+            btnMateriales.UseVisualStyleBackColor = false;
             // 
             // btnLabs
             // 
+            btnLabs.BackColor = Color.FromArgb(44, 62, 80);
+            btnLabs.ForeColor = SystemColors.ButtonHighlight;
             btnLabs.Location = new Point(19, 309);
-            btnLabs.Margin = new Padding(4, 4, 4, 4);
+            btnLabs.Margin = new Padding(4);
             btnLabs.Name = "btnLabs";
             btnLabs.Size = new Size(188, 50);
             btnLabs.TabIndex = 5;
             btnLabs.Text = "LABS.";
-            btnLabs.UseVisualStyleBackColor = true;
+            btnLabs.UseVisualStyleBackColor = false;
             // 
             // btnLaborator
             // 
+            btnLaborator.BackColor = Color.FromArgb(44, 62, 80);
+            btnLaborator.ForeColor = SystemColors.ButtonHighlight;
             btnLaborator.Location = new Point(19, 369);
-            btnLaborator.Margin = new Padding(4, 4, 4, 4);
+            btnLaborator.Margin = new Padding(4);
             btnLaborator.Name = "btnLaborator";
             btnLaborator.Size = new Size(188, 50);
             btnLaborator.TabIndex = 6;
             btnLaborator.Text = "LABORATOR.";
-            btnLaborator.UseVisualStyleBackColor = true;
+            btnLaborator.UseVisualStyleBackColor = false;
             // 
             // btnAlumnos
             // 
+            btnAlumnos.BackColor = Color.FromArgb(44, 62, 80);
+            btnAlumnos.ForeColor = SystemColors.ButtonHighlight;
             btnAlumnos.Location = new Point(19, 429);
-            btnAlumnos.Margin = new Padding(4, 4, 4, 4);
+            btnAlumnos.Margin = new Padding(4);
             btnAlumnos.Name = "btnAlumnos";
             btnAlumnos.Size = new Size(188, 50);
             btnAlumnos.TabIndex = 7;
             btnAlumnos.Text = "ALUMNOS";
-            btnAlumnos.UseVisualStyleBackColor = true;
+            btnAlumnos.UseVisualStyleBackColor = false;
             // 
             // btnPendientes
             // 
+            btnPendientes.BackColor = Color.FromArgb(44, 62, 80);
+            btnPendientes.ForeColor = SystemColors.ButtonHighlight;
             btnPendientes.Location = new Point(19, 489);
-            btnPendientes.Margin = new Padding(4, 4, 4, 4);
+            btnPendientes.Margin = new Padding(4);
             btnPendientes.Name = "btnPendientes";
             btnPendientes.Size = new Size(188, 50);
             btnPendientes.TabIndex = 8;
             btnPendientes.Text = "PENDIENTES";
-            btnPendientes.UseVisualStyleBackColor = true;
+            btnPendientes.UseVisualStyleBackColor = false;
             // 
             // pnlcontenedor
             // 
             pnlcontenedor.BackColor = Color.White;
             pnlcontenedor.Dock = DockStyle.Fill;
-            pnlcontenedor.Location = new Point(224, 74);
-            pnlcontenedor.Margin = new Padding(4, 4, 4, 4);
+            pnlcontenedor.Location = new Point(232, 74);
+            pnlcontenedor.Margin = new Padding(4);
             pnlcontenedor.Name = "pnlcontenedor";
-            pnlcontenedor.Size = new Size(1151, 801);
+            pnlcontenedor.Size = new Size(1143, 801);
             pnlcontenedor.TabIndex = 2;
             // 
             // Menu
@@ -223,7 +240,7 @@
             Controls.Add(pnlcontenedor);
             Controls.Add(panelLateral);
             Controls.Add(panelTop);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "Menu";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "SCIP Menú Principal";

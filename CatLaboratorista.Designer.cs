@@ -66,6 +66,7 @@
             panelTop.Controls.Add(lblUsuario);
             panelTop.Controls.Add(btnCerrar);
             panelTop.Dock = DockStyle.Top;
+            panelTop.ForeColor = SystemColors.ActiveCaptionText;
             panelTop.Location = new Point(0, 0);
             panelTop.Margin = new Padding(4);
             panelTop.Name = "panelTop";
@@ -154,6 +155,7 @@
             // bt_Habilitar
             // 
             bt_Habilitar.Enabled = false;
+            bt_Habilitar.ForeColor = SystemColors.ActiveCaptionText;
             bt_Habilitar.Location = new Point(624, 326);
             bt_Habilitar.Name = "bt_Habilitar";
             bt_Habilitar.Size = new Size(156, 52);
@@ -163,6 +165,7 @@
             // 
             // bt_Registrar
             // 
+            bt_Registrar.ForeColor = SystemColors.ActiveCaptionText;
             bt_Registrar.Location = new Point(948, 326);
             bt_Registrar.Name = "bt_Registrar";
             bt_Registrar.Size = new Size(156, 52);
@@ -173,6 +176,7 @@
             // bt_Modificar
             // 
             bt_Modificar.Enabled = false;
+            bt_Modificar.ForeColor = SystemColors.ActiveCaptionText;
             bt_Modificar.Location = new Point(786, 326);
             bt_Modificar.Name = "bt_Modificar";
             bt_Modificar.Size = new Size(156, 52);
@@ -294,6 +298,7 @@
             // 
             // dgv_Laboratoristas
             // 
+            dgv_Laboratoristas.BackgroundColor = Color.PowderBlue;
             dgv_Laboratoristas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgv_Laboratoristas.Location = new Point(43, 689);
             dgv_Laboratoristas.Name = "dgv_Laboratoristas";
@@ -304,6 +309,7 @@
             // bt_Salir
             // 
             bt_Salir.Font = new Font("MS UI Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            bt_Salir.ForeColor = SystemColors.ActiveCaptionText;
             bt_Salir.Location = new Point(991, 971);
             bt_Salir.Name = "bt_Salir";
             bt_Salir.Size = new Size(156, 52);
@@ -315,6 +321,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(44, 68, 80);
             ClientSize = new Size(1207, 1050);
             Controls.Add(bt_Salir);
             Controls.Add(dgv_Laboratoristas);
@@ -323,6 +330,7 @@
             Controls.Add(label1);
             Controls.Add(lblMenu);
             Controls.Add(panelTop);
+            ForeColor = SystemColors.ButtonHighlight;
             Name = "CatLaboratorista";
             Text = "CatLaboratorista";
             panelTop.ResumeLayout(false);

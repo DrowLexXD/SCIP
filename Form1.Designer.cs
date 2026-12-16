@@ -31,7 +31,6 @@ namespace Gestordeprestamo
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             panelMarca = new Panel();
             lblMarca = new Label();
             lblMarcaDescripcion = new Label();
@@ -58,8 +57,9 @@ namespace Gestordeprestamo
             panelMarca.Controls.Add(lblMarcaPie);
             panelMarca.Dock = DockStyle.Left;
             panelMarca.Location = new Point(0, 0);
+            panelMarca.Margin = new Padding(4, 4, 4, 4);
             panelMarca.Name = "panelMarca";
-            panelMarca.Size = new Size(320, 520);
+            panelMarca.Size = new Size(400, 650);
             panelMarca.TabIndex = 0;
             // 
             // lblMarca
@@ -67,9 +67,10 @@ namespace Gestordeprestamo
             lblMarca.AutoSize = true;
             lblMarca.Font = new Font("Segoe UI", 40F, FontStyle.Bold);
             lblMarca.ForeColor = Color.White;
-            lblMarca.Location = new Point(38, 148);
+            lblMarca.Location = new Point(48, 185);
+            lblMarca.Margin = new Padding(4, 0, 4, 0);
             lblMarca.Name = "lblMarca";
-            lblMarca.Size = new Size(166, 89);
+            lblMarca.Size = new Size(214, 106);
             lblMarca.TabIndex = 0;
             lblMarca.Text = "SCIP";
             // 
@@ -77,9 +78,10 @@ namespace Gestordeprestamo
             // 
             lblMarcaDescripcion.Font = new Font("Segoe UI", 11F);
             lblMarcaDescripcion.ForeColor = Color.FromArgb(214, 219, 223);
-            lblMarcaDescripcion.Location = new Point(42, 240);
+            lblMarcaDescripcion.Location = new Point(52, 300);
+            lblMarcaDescripcion.Margin = new Padding(4, 0, 4, 0);
             lblMarcaDescripcion.Name = "lblMarcaDescripcion";
-            lblMarcaDescripcion.Size = new Size(240, 70);
+            lblMarcaDescripcion.Size = new Size(300, 88);
             lblMarcaDescripcion.TabIndex = 1;
             lblMarcaDescripcion.Text = "Sistema de Control de Inventarios y Préstamos";
             // 
@@ -88,11 +90,12 @@ namespace Gestordeprestamo
             lblMarcaPie.AutoSize = true;
             lblMarcaPie.Font = new Font("Segoe UI", 8.5F);
             lblMarcaPie.ForeColor = Color.FromArgb(174, 182, 191);
-            lblMarcaPie.Location = new Point(42, 460);
+            lblMarcaPie.Location = new Point(52, 575);
+            lblMarcaPie.Margin = new Padding(4, 0, 4, 0);
             lblMarcaPie.Name = "lblMarcaPie";
-            lblMarcaPie.Size = new Size(161, 20);
+            lblMarcaPie.Size = new Size(272, 23);
             lblMarcaPie.TabIndex = 2;
-            lblMarcaPie.Text = "Laboratorios · Préstamos";
+            lblMarcaPie.Text = "Catálogos · Préstamos · Consultas ";
             // 
             // panelLogin
             // 
@@ -107,9 +110,10 @@ namespace Gestordeprestamo
             panelLogin.Controls.Add(btnEntrar);
             panelLogin.Controls.Add(lblPieLogin);
             panelLogin.Dock = DockStyle.Fill;
-            panelLogin.Location = new Point(320, 0);
+            panelLogin.Location = new Point(400, 0);
+            panelLogin.Margin = new Padding(4, 4, 4, 4);
             panelLogin.Name = "panelLogin";
-            panelLogin.Size = new Size(540, 520);
+            panelLogin.Size = new Size(675, 650);
             panelLogin.TabIndex = 1;
             // 
             // lblTitulo
@@ -117,18 +121,20 @@ namespace Gestordeprestamo
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblTitulo.ForeColor = Color.FromArgb(44, 62, 80);
-            lblTitulo.Location = new Point(100, 90);
+            lblTitulo.Location = new Point(125, 112);
+            lblTitulo.Margin = new Padding(4, 0, 4, 0);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(204, 50);
+            lblTitulo.Size = new Size(296, 60);
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "Iniciar sesión";
             // 
             // panelAcento
             // 
             panelAcento.BackColor = Color.FromArgb(44, 62, 80);
-            panelAcento.Location = new Point(100, 148);
+            panelAcento.Location = new Point(125, 185);
+            panelAcento.Margin = new Padding(4, 4, 4, 4);
             panelAcento.Name = "panelAcento";
-            panelAcento.Size = new Size(48, 3);
+            panelAcento.Size = new Size(60, 4);
             panelAcento.TabIndex = 1;
             // 
             // lblSubtitulo
@@ -136,9 +142,10 @@ namespace Gestordeprestamo
             lblSubtitulo.AutoSize = true;
             lblSubtitulo.Font = new Font("Segoe UI", 9.5F);
             lblSubtitulo.ForeColor = Color.FromArgb(110, 118, 126);
-            lblSubtitulo.Location = new Point(100, 162);
+            lblSubtitulo.Location = new Point(125, 202);
+            lblSubtitulo.Margin = new Padding(4, 0, 4, 0);
             lblSubtitulo.Name = "lblSubtitulo";
-            lblSubtitulo.Size = new Size(265, 21);
+            lblSubtitulo.Size = new Size(463, 25);
             lblSubtitulo.TabIndex = 2;
             lblSubtitulo.Text = "Escribe el rol como usuario y la contraseña de prueba";
             // 
@@ -147,9 +154,10 @@ namespace Gestordeprestamo
             lblUsuario.AutoSize = true;
             lblUsuario.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblUsuario.ForeColor = Color.FromArgb(52, 73, 94);
-            lblUsuario.Location = new Point(100, 215);
+            lblUsuario.Location = new Point(125, 269);
+            lblUsuario.Margin = new Padding(4, 0, 4, 0);
             lblUsuario.Name = "lblUsuario";
-            lblUsuario.Size = new Size(126, 20);
+            lblUsuario.Size = new Size(119, 25);
             lblUsuario.TabIndex = 3;
             lblUsuario.Text = "Usuario (rol)";
             // 
@@ -157,9 +165,10 @@ namespace Gestordeprestamo
             // 
             txtUsuario.BorderStyle = BorderStyle.FixedSingle;
             txtUsuario.Font = new Font("Segoe UI", 11F);
-            txtUsuario.Location = new Point(100, 238);
+            txtUsuario.Location = new Point(125, 298);
+            txtUsuario.Margin = new Padding(4, 4, 4, 4);
             txtUsuario.Name = "txtUsuario";
-            txtUsuario.Size = new Size(340, 32);
+            txtUsuario.Size = new Size(424, 37);
             txtUsuario.TabIndex = 0;
             // 
             // lblContrasena
@@ -167,9 +176,10 @@ namespace Gestordeprestamo
             lblContrasena.AutoSize = true;
             lblContrasena.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblContrasena.ForeColor = Color.FromArgb(52, 73, 94);
-            lblContrasena.Location = new Point(100, 292);
+            lblContrasena.Location = new Point(125, 365);
+            lblContrasena.Margin = new Padding(4, 0, 4, 0);
             lblContrasena.Name = "lblContrasena";
-            lblContrasena.Size = new Size(83, 20);
+            lblContrasena.Size = new Size(108, 25);
             lblContrasena.TabIndex = 4;
             lblContrasena.Text = "Contraseña";
             // 
@@ -177,9 +187,10 @@ namespace Gestordeprestamo
             // 
             txtContrasena.BorderStyle = BorderStyle.FixedSingle;
             txtContrasena.Font = new Font("Segoe UI", 11F);
-            txtContrasena.Location = new Point(100, 315);
+            txtContrasena.Location = new Point(125, 394);
+            txtContrasena.Margin = new Padding(4, 4, 4, 4);
             txtContrasena.Name = "txtContrasena";
-            txtContrasena.Size = new Size(340, 32);
+            txtContrasena.Size = new Size(424, 37);
             txtContrasena.TabIndex = 1;
             txtContrasena.UseSystemPasswordChar = true;
             // 
@@ -190,9 +201,10 @@ namespace Gestordeprestamo
             btnEntrar.FlatStyle = FlatStyle.Flat;
             btnEntrar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnEntrar.ForeColor = Color.White;
-            btnEntrar.Location = new Point(100, 380);
+            btnEntrar.Location = new Point(125, 475);
+            btnEntrar.Margin = new Padding(4, 4, 4, 4);
             btnEntrar.Name = "btnEntrar";
-            btnEntrar.Size = new Size(340, 42);
+            btnEntrar.Size = new Size(425, 52);
             btnEntrar.TabIndex = 2;
             btnEntrar.Text = "Entrar";
             btnEntrar.UseVisualStyleBackColor = false;
@@ -202,21 +214,23 @@ namespace Gestordeprestamo
             lblPieLogin.AutoSize = true;
             lblPieLogin.Font = new Font("Segoe UI", 8.5F);
             lblPieLogin.ForeColor = Color.FromArgb(149, 157, 165);
-            lblPieLogin.Location = new Point(100, 448);
+            lblPieLogin.Location = new Point(125, 560);
+            lblPieLogin.Margin = new Padding(4, 0, 4, 0);
             lblPieLogin.Name = "lblPieLogin";
-            lblPieLogin.Size = new Size(213, 20);
+            lblPieLogin.Size = new Size(224, 23);
             lblPieLogin.TabIndex = 5;
             lblPieLogin.Text = "SCIP · Control de préstamos";
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(860, 520);
+            ClientSize = new Size(1075, 650);
             Controls.Add(panelLogin);
             Controls.Add(panelMarca);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Margin = new Padding(4, 4, 4, 4);
             MaximizeBox = false;
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
